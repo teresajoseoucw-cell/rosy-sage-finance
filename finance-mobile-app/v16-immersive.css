@@ -47,3 +47,31 @@ dialog{background:#252b31;color:#edf1ee}dialog::backdrop{background:#07090ce0;ba
 
 /* Privacy mode must also conceal visual bar heights and financial-category proportions. */
 :root.privacy-hidden .v16-mini-chart,:root.privacy-hidden .v16-metric-strip strong,:root.privacy-hidden .v16-metric-strip b,:root.privacy-hidden .v16-cat-list{visibility:hidden!important}
+
+/* V16.1 reference spending donut — actual category values, no ledger modifications */
+.v16-insight-dialog{width:min(460px,calc(100vw - 26px));padding:20px 18px 24px;color:#f4f7f5;}
+.v16-dialog-subtitle{font-size:11px;color:#b1c0bd;margin:4px 0 0;}
+.v16-donut-wrap{width:240px;height:240px;position:relative;margin:12px auto 22px;}
+.v16-donut-svg{display:block;width:100%;height:100%;overflow:visible;}
+.v16-donut-segment{cursor:pointer;transition:stroke-width .15s ease,opacity .15s ease;outline:none;}
+.v16-donut-segment:hover,.v16-donut-segment.selected{stroke-width:39;filter:brightness(1.14)}
+.v16-donut-segment:focus-visible{stroke-width:39;filter:drop-shadow(0 0 2px #fff)}
+.v16-donut-middle{position:absolute;inset:64px 45px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;pointer-events:none;gap:3px;}
+.v16-donut-middle small{font-size:10px;letter-spacing:1px;color:#b9c4c5;max-width:100%;overflow-wrap:anywhere;}
+.v16-donut-middle strong{font-size:19px;font-weight:780;color:#f2f6f6;line-height:1.1;overflow-wrap:anywhere;max-width:100%;}
+.v16-donut-middle span{font-size:10px;color:#aab4b6;}
+.v16-cat-row{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto 47px;text-align:left;gap:9px;align-items:center;background:transparent;border:0;border-top:1px solid #ffffff18;padding:11px 1px;color:#ebf1ec;cursor:pointer;}
+.v16-cat-row span{display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:9px;align-items:center;overflow-wrap:anywhere;font-size:12px;}
+.v16-cat-row span i{width:11px;height:11px;border-radius:50%;grid-row:span 2;}
+.v16-cat-row span small{color:#abb6b7;font-size:10px;grid-column:2;}
+.v16-cat-row b{color:#f3f7f3;font-size:12px;white-space:nowrap;}
+.v16-cat-row em{color:#a9b7b4;font-style:normal;font-size:11px;text-align:right;}
+.v16-cat-row.selected{background:#ffffff12;border-radius:7px;}
+.v16-donut-empty{text-align:center;color:#c0c9c6;padding:52px 10px;}
+:root[data-theme="light"]{--v16-donut-hole:#f5f7f5;}
+:root[data-theme="light"] .v16-insight-dialog{background:linear-gradient(155deg,#edf4ed,#dcece2)!important;color:#264635;}
+:root[data-theme="light"] .v16-insight-head h2,:root[data-theme="light"] .v16-donut-middle strong,:root[data-theme="light"] .v16-cat-row b{color:#213d31;}
+:root[data-theme="light"] .v16-cat-row{color:#244a3b;border-color:#24583b20;}
+:root[data-theme="light"] .v16-dialog-subtitle,:root[data-theme="light"] .v16-donut-middle small,:root[data-theme="light"] .v16-donut-middle span,:root[data-theme="light"] .v16-cat-row em,:root[data-theme="light"] .v16-cat-row span small{color:#658173;}
+:root.privacy-hidden .v16-donut-wrap,:root.privacy-hidden .v16-cat-list{visibility:hidden!important;}
+@media(max-width:380px){.v16-donut-wrap{transform:scale(.9);margin:0 auto 6px}.v16-insight-dialog{padding:16px 13px}}
