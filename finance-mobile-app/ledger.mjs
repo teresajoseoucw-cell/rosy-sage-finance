@@ -1,4 +1,4 @@
-import {toPaise,effectiveTransactions} from './engine.mjs';
+import {toPaise,accountMovementsThrough} from './engine.mjs';
 
 // The period begins from the configured opening balance. There is no assumed date
 // for opening adjustments, so they are shown as an initial reconciliation entry.
@@ -9,7 +9,7 @@ export function accountStatement(state,accountId,year,{from=`${year}-01-01`,to=`
  const isCard=account.type==='Card';
  const opening=toPaise(account.opening), adjustment=toPaise(account.adjustment);
  let current=opening+adjustment, deposits=0,withdrawals=0,credit=0,debit=0;
- const raw=effectiveTransactions(state,year).filter(t=>(!t.scheduled||t.paid)&&(t.from===accountId||t.to===accountId)).sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));
+ const raw=accountMovementsThrough(state,year).filter(t=>(t.from===accountId||t.to===accountId)).sort((a,b)=>a.date.localeCompare(b.date)||String(a.id).localeCompare(String(b.id)));
  const all=[];
  for(const t of raw){const amount=toPaise(t.amount);const incoming=t.to===accountId;
  // For bank/wallet incoming is a deposit, for credit card incoming is a repayment.
