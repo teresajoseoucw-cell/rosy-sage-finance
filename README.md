@@ -48,3 +48,5 @@ The white dashboard now includes Equity & ETFs and Mutual Funds cards, each show
 
 ## Value visibility (privacy curtain)
 Tap the eye/privacy button in the top header or choose **Plan → Settings → Display financial values**. This device-only preference visually masks currency amounts, percentages, chart graphics, and numeric edit fields. It does not modify stored financial records, portfolio holdings, or sync queue. It is for casual screen privacy, not encryption or protection from browser inspection, exports, screenshots taken while values are visible, or anyone with access to your unlocked device.
+
+Upgrade Rosy Sage to V16.6
