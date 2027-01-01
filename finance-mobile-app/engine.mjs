@@ -25,7 +25,24 @@ export function totals(rows,{actual=false}={}){let ans={Income:0,Bills:0,Expense
  const expense=ans.Bills+ans.Expenses+ans.Subscriptions+ans.Debts;
  return {...ans,spending:expense,outflow:expense+ans.Savings,left:ans.Income-expense-ans.Savings};}
 export function monthly(state,year,actual=true){const rows=effectiveTransactions(state,year);return MONTHS.map((name,i)=>({name,month:i+1,...totals(rows.filter(r=>Number(r.date.slice(5,7))===i+1),{actual})}));}
-export function accountBalances(state,year){const rows=effectiveTransactions(state,year).filter(t=>!t.scheduled||t.paid);return (state.accounts||[]).map(a=>{
+// Account openings are lifecycle openings, not January 1 openings repeated every year.
+// Include all dated manual and paid recurring movements through the selected year.
+// Earlier years' closing balances thus carry forward automatically, with no new postings.
+export function accountMovementsThrough(state,year){
+ const end=`${year}-12-31`;
+ const manual=(state.transactions||[]).filter(t=>t.date&&t.date<=end).map(t=>({...t,scheduled:false,paid:true}));
+ const firstYears=[...(state.transactions||[]).map(t=>Number(String(t.date||'').slice(0,4))),...(state.recurring||[]).map(t=>Number(String(t.start||'').slice(0,4)))].filter(y=>Number.isInteger(y)&&y>1900&&y<=year);
+ const firstYear=firstYears.length?Math.min(...firstYears):year;
+ const skipped=new Set(state.skipped||[]);
+ const recurring=[];
+ for(let y=firstYear;y<=year;y++){
+  for(const entry of (state.recurring||[]).flatMap(r=>occurrences(r,`${y}-01-01`,`${y}-12-31`))){
+   if(entry.paid&&!skipped.has(entry.id))recurring.push(entry);
+  }
+ }
+ return [...manual,...recurring].sort((a,b)=>a.date.localeCompare(b.date));
+}
+export function accountBalances(state,year){const rows=accountMovementsThrough(state,year);return (state.accounts||[]).map(a=>{
  let deposit=0,withdrawal=0;for(const r of rows){let amount=toPaise(r.amount);if(r.from===a.id)withdrawal+=amount;if(r.to===a.id)deposit+=amount;}
  return {...a,deposit,withdrawal,balance:a.type==='Card'?toPaise(a.opening)+toPaise(a.adjustment)+withdrawal-deposit:toPaise(a.opening)+toPaise(a.adjustment)+deposit-withdrawal};});}
 export function budgetComparison(state,year,month){let rows=effectiveTransactions(state,year).filter(x=>Number(x.date.slice(5,7))===month),actual=totals(rows,{actual:true});let monthBudgets=(state.budgets||[]).filter(b=>b.month===`${year}-${String(month).padStart(2,'0')}`);
